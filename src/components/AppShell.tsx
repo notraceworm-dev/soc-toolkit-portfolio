@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Code2, ShieldCheck } from "lucide-react";
 import { isActiveNav, type Route } from "../lib/route";
 import { AppIcon } from "./icons";
+import { profile } from "../content/profile";
 
 const NAV = [
   { target: "home", label: "Home", href: "#/" },
@@ -28,7 +29,7 @@ export function AppShell({ route, children }: { route: Route; children: ReactNod
             </span>
             <span>
               <span className="block text-sm font-semibold leading-tight text-fg">
-                SOC Analyst Portfolio
+                {profile.name}
               </span>
               <span className="block text-xs text-muted">SOC Toolkit</span>
             </span>

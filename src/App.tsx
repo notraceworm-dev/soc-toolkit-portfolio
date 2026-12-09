@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { AppShell } from "./components/AppShell";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { findApp } from "./content/apps";
+import { profile } from "./content/profile";
 import type { Route } from "./lib/route";
 import { useHashRoute } from "./hooks/useHashRoute";
 import { HomePage } from "./pages/HomePage";
@@ -35,18 +36,19 @@ export function App() {
 
   useEffect(() => {
     const app = route.name === "app" ? findApp(route.slug) : undefined;
+    const site = `${profile.name} · ${profile.title}`;
     if (app) {
-      document.title = `${app.name} · SOC Analyst Portfolio`;
+      document.title = `${app.name} · ${site}`;
       return;
     }
     const labels: Record<string, string> = {
-      home: "SOC Analyst Portfolio · SOC Toolkit",
-      toolkit: "Toolkit · SOC Analyst Portfolio",
-      experience: "Experience · SOC Analyst Portfolio",
-      contact: "Contact · SOC Analyst Portfolio",
-      "not-found": "Page not found · SOC Analyst Portfolio",
+      home: `${site} · SOC Toolkit`,
+      toolkit: `Toolkit · ${site}`,
+      experience: `Experience · ${site}`,
+      contact: `Contact · ${site}`,
+      "not-found": `Page not found · ${site}`,
     };
-    document.title = labels[route.name] ?? "SOC Analyst Portfolio";
+    document.title = labels[route.name] ?? site;
   }, [route]);
 
   return (
