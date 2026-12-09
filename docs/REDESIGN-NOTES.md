@@ -109,3 +109,28 @@ truth. No Framer project was created, opened, published or deleted.
 animating, pause on `document.hidden` and when the canvas is off-screen, reduced motion,
 WebGL-off, keyboard-only tab order, widths 320/390/768/1024/1440/2560, and screenshots of
 each beat at desktop and mobile in `docs/redesign/`.
+
+## 10. Verification results
+
+- Lighthouse 12.8.2 desktop: Performance 100, Accessibility 100, Best Practices 100,
+  SEO 100 (FCP 0.5 s, LCP 0.5 s, TBT 0 ms, CLS 0.004).
+- Cold load with an empty cache: 404,893 bytes (396 KiB) over 9 requests, including the
+  lazy film chunk.
+- Field while animating: 67–144 fps, average frame interval 6.94–15.01 ms; frames stop
+  when the tab is hidden and when an `IntersectionObserver` sees the canvas out of view,
+  then resume.
+- `prefers-reduced-motion: reduce`: no `startFilm` request, stage `display:none`, posters
+  visible, longest transition 1 ms.
+- WebGL2 forced unavailable: posters visible, all six beats and 24 app links readable.
+- Keyboard: skip link first (focuses `#main`, hash unchanged), first `mailto:` on Tab 10,
+  visible 2 px cyan focus ring, no trap.
+- Widths: no horizontal scroll at 320, 390, 768, 1024, 1440 or 2560 px.
+- `npm run assemble -- --no-install`: 21 apps included, 0 failed.
+- Tests: 116 passing; `src/lib/` coverage 100 % statements/lines, 94.89 % branches.
+- Screenshots: `docs/redesign/01-noise` … `06-hand-off` at 1440×900 and 390×844.
+
+Deviations and open items are listed in `REPORT.md` (notably: mobile uses posters instead
+of a half-density field; Framer skipped; `review.ps1` could not be executed in this
+unattended session but its steps were run manually; the pre-existing `origin` remote was
+left untouched and nothing was pushed).
+

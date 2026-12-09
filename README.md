@@ -1,23 +1,23 @@
-# SOC Analyst Portfolio
+# SOC Analyst Portfolio — Signal Room
 
-A personal portfolio site for a Senior SOC Analyst and the 21-app **SOC Toolkit**. It presents the analyst's experience, skills and certifications, documents every tool in the toolkit with its own page, and can assemble all of the sibling apps into one static folder for GitHub Pages. Everything is static: hash routing means it works from any sub-path without server configuration, and the site makes no network requests at runtime.
-
-## Features
-
-- **Home** — hero with name, title, value proposition and contact actions; the whole toolkit grouped into six workflow areas (Core Workbench, Daily operations, Incident response, Threat intel & email security, MSSP & client management, Team & mentoring); highlights, skills and credentials.
-- **Toolkit** — search and filter all 21 apps by group and tech tag, with live counts, a `/` search shortcut, an empty state and a clear-filters action.
-- **App pages** — one page per app (`#/apps/<slug>`) with the problem, who uses it and when, key features, how it protects privacy, tech stack, a screenshot area with a graceful placeholder, and "Open demo" / "Source" buttons.
-- **Experience** — a timeline of roles plus certifications and awards, all from typed data files.
-- **Contact** — direct links only (no form, no backend), with copy buttons.
-- **Assemble** — `npm run assemble` builds every sibling `NN-*/` app and copies its `dist/` to `dist/apps/<slug>/`, printing a clear included/skipped/failed report and exiting non-zero if any build fails.
-- **Static deployment** — a GitHub Pages workflow, Open Graph and Twitter meta tags, an SVG favicon, `robots.txt`, and a total JS bundle well under the 200 KB gzipped budget.
-- **Placeholder-safe** — all personal content starts as clearly marked placeholders; nothing about a real person, employer or client is invented.
+A one-page portfolio for **Ajay Kumar Balam**, Senior SOC Analyst, and the 21-app **SOC Toolkit**. The home page is a six-beat scroll film: a procedural field of signal points resolves from noise into triage clusters, an incident timeline, a detection query, a constellation of 21 tools and, finally, a single point. All copy is real DOM text, the canvas is decorative and `aria-hidden`, and every fact comes from the typed content files. The toolkit, experience, contact and app pages stay plain, fast documents on the same tokens, and `npm run assemble` still bundles all 21 sibling apps under `dist/apps/<slug>/`.
 
 ## Screenshot
 
-![Portfolio home page](docs/screenshot.png)
+![The Signal Room hero](docs/screenshot.png)
 
-The screenshot is generated from the built site at a 1440 px viewport. App pages show `public/screenshots/<slug>.png` when a real screenshot is present and a themed placeholder otherwise.
+More screenshots of every beat at 1440×900 and 390×844 are in [`docs/redesign/`](docs/redesign/).
+
+## Features
+
+- **Six beats, one field** — noise → triage → incident → detection → toolkit → hand-off. The same 6,000 points are re-formed by a single GSAP/ScrollTrigger timeline (`scrub: 0.8`); scrolling backward replays the film backwards.
+- **Three.js, procedurally** — one `THREE.Points` object, two line buffers, hand-written GLSL, no models, textures or 3D assets. DPR capped at 2, the render loop pauses when the tab is hidden or the canvas is off-screen, and everything is disposed on unmount.
+- **Content from data** — `src/content/profile.ts`, `experience.ts`, `skills.ts`, `apps-*.ts`, `featured.ts` and `film.ts` are the only sources of personal facts. No incident narrative, no invented metrics, no phone number.
+- **DOM-first and accessible** — every heading, tool, query and stat is selectable text; the canvas is `aria-hidden`; a skip link, visible focus rings and a ≤12-Tab path to the email link are tested.
+- **Reduced motion and no WebGL** — static SVG posters per beat, no Lenis, no GSAP, no WebGL, and no transition longer than 200 ms. The same posters appear if WebGL fails or the viewport is below 768 px.
+- **Plain pages** — Toolkit (search and filter all 21 apps), Experience, Contact and per-app detail pages keep their content and use the same Signal Room tokens.
+- **SEO** — canonical, Open Graph/Twitter tags, a generated 1200×630 OG image, `Person` JSON-LD, and all essential home content in the first React render.
+- **Privacy** — no analytics, no CDN, no external runtime requests; fonts are self-hosted latin subsets.
 
 ## Quick start
 
@@ -26,9 +26,7 @@ npm install
 npm run dev
 ```
 
-Open the printed local URL. Hash routes such as `#/toolkit` and `#/apps/ioc-extractor` work directly.
-
-To build and preview the production bundle:
+Hash routes work directly: `#/toolkit`, `#/experience`, `#/contact`, `#/apps/<slug>`.
 
 ```bash
 npm run build
@@ -48,41 +46,45 @@ npm run preview
 | `npm run coverage` | Vitest with V8 coverage; `src/lib/` must stay ≥ 90 % |
 | `npm run assemble` | Build the portfolio and every sibling app into `dist/apps/<slug>/` |
 
-`npm run assemble` accepts `-- --no-install` (reuse existing `node_modules`), `-- --only=<slug[,slug]>`, `-- --dry-run` and `-- --skip-portfolio-build`. The sibling root defaults to the parent folder; override it with `-- --root=<dir>` or `SOC_TOOLKIT_ROOT`.
+`npm run assemble` accepts `-- --no-install`, `-- --only=<slug[,slug]>`, `-- --dry-run` and `-- --skip-portfolio-build`. The sibling root defaults to the parent folder; override it with `-- --root=<dir>` or `SOC_TOOLKIT_ROOT`.
 
 ## Privacy
 
 - No analytics, trackers, CDN fonts, third-party scripts or external API calls at runtime.
-- No cookies, no localStorage and no IndexedDB: the portfolio stores nothing.
-- Contact links are plain links that only act when clicked; external links use `target="_blank" rel="noopener noreferrer"`.
-- User content is never rendered as HTML, and nothing is ever sent anywhere by this app.
+- No cookies and no storage: the portfolio stores nothing in `localStorage` or IndexedDB.
+- Contact links are plain links that act only when clicked; external links use `target="_blank" rel="noopener noreferrer"`.
+- No user content is rendered as HTML and nothing is sent anywhere by this app.
+- Fonts are self-hosted latin subsets: Space Grotesk, Inter and JetBrains Mono (SIL OFL 1.1, licence at `src/assets/fonts/OFL.txt`).
 
 ## Project structure
 
 ```
 src/
-  content/      typed profile, apps, groups, skills, experience (edit these)
-  lib/          pure logic: hash routing, filtering/search, zod content schemas, formatting
-  components/   shell, cards, icons, copy button, error boundary, screenshot frame
-  pages/        Home, Toolkit, App detail, Experience, Contact, Not found
+  film/         the home-page film: beats, sections, conductor, posters, field/
+  content/      typed profile, apps, groups, skills, experience, film copy
+  lib/          pure logic: formations, contrast, routing, filtering, schemas
+  components/   shell, cards, icons, copy button, jump link, error boundary
+  pages/        Home (the film), Toolkit, App detail, Experience, Contact, 404
   hooks/        hash-route hook
-  test/         setup, fixtures-style tests, assemble script test
-  styles/       soc-theme.css (copied from the shared toolkit theme)
-public/         favicon, OG image, robots.txt, screenshots folder
+  styles/       soc-theme.css (shared, unchanged) + film.css (Signal Room tokens)
+  assets/fonts/ self-hosted woff2 subsets and the OFL licence
+  test/         setup and component tests
+public/         favicon, OG image, robots.txt, app screenshots
 scripts/        assemble.mjs and its type declarations
-docs/           screenshot
+docs/           redesign notes, Lighthouse report, beat screenshots, OG source
 ```
 
 ## Editing the content
 
-1. `src/content/profile.ts` — name, title, location, bio, contact links, highlights, availability.
+1. `src/content/profile.ts` — name, title, contacts, highlights, availability.
 2. `src/content/experience.ts` — roles, certifications and awards.
 3. `src/content/skills.ts` — skill groups.
 4. `src/content/apps-*.ts` — the 21 app entries; `src/content/apps.ts` combines them.
-5. `index.html` — canonical URL, Open Graph image URL and author meta tag (placeholder values).
+5. `src/content/film.ts` — the four evidence families, the incident loop, the KQL fragment and the readout rows used by the film. Keep every line traceable to the other content files.
+6. `index.html` — canonical, social metadata and `Person` JSON-LD.
 
-Keep the shapes intact: Zod schemas in `src/lib/contentSchema.ts` validate the content, and the test suite fails if an app is missing, duplicated or malformed. Replace the placeholder canonical/OG URLs with your own deployment URL before publishing.
+The Zod schemas in `src/lib/contentSchema.ts` validate the content and the test suite fails if an app is missing, duplicated or malformed.
 
 ## Licence
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE). The typefaces are licensed under SIL OFL 1.1; see `src/assets/fonts/OFL.txt`.
