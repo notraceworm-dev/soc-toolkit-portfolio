@@ -21,8 +21,7 @@ export function ExperiencePage() {
 
       <section aria-labelledby="timeline-heading">
         <SectionHeading id="timeline-heading" eyebrow="Roles" title="Timeline">
-          Ordered as written in the data file. Dates are shown as month and year; no time zone is
-          involved because no times of day are stored.
+          Most recent role first.
         </SectionHeading>
 
         <ol className="relative list-none space-y-5 border-l border-line pl-6">
