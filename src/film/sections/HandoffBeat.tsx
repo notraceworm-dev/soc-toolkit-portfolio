@@ -2,14 +2,16 @@ import { Award, BadgeCheck, BriefcaseBusiness, Code2, Mail } from "lucide-react"
 import { awards, certifications } from "../../content/experience";
 import { profile } from "../../content/profile";
 import { BeatPoster } from "../BeatPoster";
+import { useShowPoster } from "../PosterContext";
 import { BEATS } from "../beats";
 
 export function HandoffBeat() {
   const meta = BEATS[5]!;
+  const showPoster = useShowPoster();
 
   return (
     <section id="beat-hand-off" className="beat" aria-labelledby="beat-hand-off-heading">
-      <BeatPoster id="point" />
+      {showPoster ? <BeatPoster id="point" /> : null}
       <div className="beat-scrim" aria-hidden="true" />
       <div className="beat-inner">
         <div className="max-w-3xl">
@@ -22,6 +24,7 @@ export function HandoffBeat() {
             {meta.headline}
           </h2>
           <p className="lead mt-5">{meta.body}</p>
+          <p className="beat-caption">{meta.caption}</p>
         </div>
 
         <div className="handoff-grid mt-10">

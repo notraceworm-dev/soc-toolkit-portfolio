@@ -7,13 +7,13 @@ export interface BeatMeta {
   eyebrow: string;
   headline: string;
   body: string;
-  /** Start of the beat, as film progress (0-1). */
-  start: number;
+  /** Plain-language explanation of the decoration behind this section. */
+  caption: string;
 }
 
 /**
- * The six beats, in order. `start` matches FORMATION_ANCHORS in
- * src/lib/formations.ts; the scroll conductor maps progress onto this list.
+ * The six beats, in order. The conductor maps the measured section centres to
+ * beat positions 0..5; this list only holds copy.
  */
 export const BEATS: BeatMeta[] = [
   {
@@ -22,7 +22,7 @@ export const BEATS: BeatMeta[] = [
     eyebrow: "Signal",
     headline: profile.name,
     body: profile.valueProposition,
-    start: 0,
+    caption: "Background · raw alerts arriving as noise",
   },
   {
     id: "triage",
@@ -30,15 +30,15 @@ export const BEATS: BeatMeta[] = [
     eyebrow: "Triage",
     headline: "Four surfaces, one picture.",
     body: "The evidence families I correlate on every case: identity, email, endpoint and cloud.",
-    start: 0.15,
+    caption: "Background · the same alerts grouped by evidence family",
   },
   {
     id: "incident",
     number: "03",
     eyebrow: "Incident",
-    headline: "Process, not a story.",
+    headline: "How I run an incident.",
     body: "Triage, correlate, contain, root cause, improve — the loop I ran as incident commander for P1/P2 events.",
-    start: 0.35,
+    caption: "Background · grouped evidence lined up in time order",
   },
   {
     id: "detection",
@@ -46,7 +46,7 @@ export const BEATS: BeatMeta[] = [
     eyebrow: "Detection",
     headline: "The query is the evidence.",
     body: "A detection question I ask a tenant when an identity looks wrong, and the query that answers it.",
-    start: 0.55,
+    caption: "Background · the query lights only the matching events",
   },
   {
     id: "toolkit",
@@ -54,7 +54,7 @@ export const BEATS: BeatMeta[] = [
     eyebrow: "Toolkit",
     headline: TOOLKIT_STATEMENT.title,
     body: TOOLKIT_STATEMENT.body,
-    start: 0.72,
+    caption: "Background · the 21 tools as one connected set",
   },
   {
     id: "hand-off",
@@ -62,6 +62,6 @@ export const BEATS: BeatMeta[] = [
     eyebrow: "Hand-off",
     headline: "The signal is clear.",
     body: "Certifications, recognition and three ways to reach me.",
-    start: 0.92,
+    caption: "Background · everything resolved to one clear signal",
   },
 ];

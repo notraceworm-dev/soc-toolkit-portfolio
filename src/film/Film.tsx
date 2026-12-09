@@ -6,6 +6,7 @@ import { IncidentBeat } from "./sections/IncidentBeat";
 import { DetectionBeat } from "./sections/DetectionBeat";
 import { ToolkitBeat } from "./sections/ToolkitBeat";
 import { HandoffBeat } from "./sections/HandoffBeat";
+import { PosterContext } from "./PosterContext";
 
 type Mode = "poster" | "live";
 
@@ -37,7 +38,7 @@ export function Film() {
     if (reduced) {
       return;
     }
-    if (typeof window === "undefined" || window.innerWidth < 768) return;
+    if (typeof window === "undefined" || window.innerWidth < 1024) return;
     if (!supportsWebGL2()) return;
     const canvas = canvasRef.current;
     const film = filmRef.current;
@@ -89,23 +90,25 @@ export function Film() {
   }, [reduced]);
 
   return (
-    <div
-      ref={filmRef}
-      className={`film${effectiveMode === "live" ? " film--live" : ""}`}
-      data-mode={effectiveMode}
-    >
-      <div className="film-stage" aria-hidden="true">
-        <canvas ref={canvasRef} />
+    <PosterContext.Provider value={effectiveMode === "poster"}>
+      <div
+        ref={filmRef}
+        className={`film${effectiveMode === "live" ? " film--live" : ""}`}
+        data-mode={effectiveMode}
+      >
+        <div className="film-stage" aria-hidden="true">
+          <canvas ref={canvasRef} />
+        </div>
+        <div className="film-grain" aria-hidden="true" />
+        <div className="film-main">
+          <NoiseBeat />
+          <TriageBeat />
+          <IncidentBeat />
+          <DetectionBeat />
+          <ToolkitBeat />
+          <HandoffBeat />
+        </div>
       </div>
-      <div className="film-grain" aria-hidden="true" />
-      <div className="film-main">
-        <NoiseBeat />
-        <TriageBeat />
-        <IncidentBeat />
-        <DetectionBeat />
-        <ToolkitBeat />
-        <HandoffBeat />
-      </div>
-    </div>
+    </PosterContext.Provider>
   );
 }

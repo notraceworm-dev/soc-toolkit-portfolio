@@ -39,7 +39,6 @@ export function Constellation() {
       const ry = height * 0.36;
       const line = token("--color-line", "#1b2634");
       const signal = token("--color-signal", "#3be0c0");
-      const faint = token("--color-faint", "#7a879e");
 
       const points = Array.from({ length: NODES }, (_, index) => {
         const angle = -Math.PI / 2 + (index / NODES) * Math.PI * 2;
@@ -69,12 +68,11 @@ export function Constellation() {
       context.stroke();
       context.globalAlpha = 1;
 
-      points.forEach((point, index) => {
-        const highlighted = index === 0;
+      points.forEach((point) => {
         context.beginPath();
-        context.arc(point.x, point.y, highlighted ? 4 : 2.2, 0, Math.PI * 2);
-        context.fillStyle = highlighted ? signal : faint;
-        context.globalAlpha = highlighted ? 1 : 0.7;
+        context.arc(point.x, point.y, 2.8, 0, Math.PI * 2);
+        context.fillStyle = signal;
+        context.globalAlpha = 0.9;
         context.fill();
       });
       context.globalAlpha = 1;

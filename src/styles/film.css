@@ -183,6 +183,11 @@
     height: 100%;
     display: block;
   }
+  @media (max-width: 767px) {
+    .beat-poster svg {
+      height: 58%;
+    }
+  }
   .film--live .beat-poster {
     display: none;
   }
@@ -200,6 +205,14 @@
     height: 1px;
     width: min(9rem, 18vw);
     background: var(--color-line);
+  }
+  .beat-caption {
+    margin-top: 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    color: var(--color-faint);
   }
 
   /* ---------- Hero readout ---------- */
@@ -431,10 +444,13 @@
   .tool-list {
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: 0.35rem 0.9rem;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0 1.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.5rem;
+    background: color-mix(in srgb, var(--color-bg) 60%, transparent);
   }
   .tool-list li {
     border-bottom: 1px solid var(--color-line);

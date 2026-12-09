@@ -4,6 +4,7 @@ import { FEATURED_SLUGS } from "../../content/featured";
 import { groupLabel, groupShortLabel } from "../../content/groups";
 import { Constellation } from "../Constellation";
 import { BeatPoster } from "../BeatPoster";
+import { useShowPoster } from "../PosterContext";
 import { BEATS } from "../beats";
 
 export function ToolkitBeat() {
@@ -11,10 +12,11 @@ export function ToolkitBeat() {
   const featured = FEATURED_SLUGS.map((slug) => findApp(slug)).filter(
     (app): app is NonNullable<typeof app> => app !== undefined,
   );
+  const showPoster = useShowPoster();
 
   return (
     <section id="beat-toolkit" className="beat" aria-labelledby="beat-toolkit-heading">
-      <BeatPoster id="ring" />
+      {showPoster ? <BeatPoster id="ring" /> : null}
       <div className="beat-scrim" aria-hidden="true" />
       <div className="beat-inner">
         <header className="max-w-3xl">
@@ -27,6 +29,7 @@ export function ToolkitBeat() {
             {meta.headline}
           </h2>
           <p className="lead mt-5">{meta.body}</p>
+          <p className="beat-caption">{meta.caption}</p>
         </header>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">

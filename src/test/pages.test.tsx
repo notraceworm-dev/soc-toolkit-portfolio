@@ -46,8 +46,20 @@ describe("home page", () => {
     expect(
       screen.getByRole("heading", { level: 2, name: "Four surfaces, one picture." }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: "Process, not a story." })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "How I run an incident." }),
+    ).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "The query is the evidence." })).toBeInTheDocument();
+    for (const caption of [
+      "Background · raw alerts arriving as noise",
+      "Background · the same alerts grouped by evidence family",
+      "Background · grouped evidence lined up in time order",
+      "Background · the query lights only the matching events",
+      "Background · the 21 tools as one connected set",
+      "Background · everything resolved to one clear signal",
+    ]) {
+      expect(screen.getByText(caption)).toBeInTheDocument();
+    }
 
     // 21 rows in the real DOM list, plus three featured "Details" links.
     expect(container.querySelectorAll('a[href^="#/apps/"]')).toHaveLength(APPS.length + 3);

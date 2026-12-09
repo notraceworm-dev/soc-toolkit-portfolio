@@ -3,6 +3,7 @@ import { profile } from "../../content/profile";
 import { HOME_READOUT } from "../../content/film";
 import { BEATS } from "../beats";
 import { BeatPoster } from "../BeatPoster";
+import { useShowPoster } from "../PosterContext";
 import { CopyButton } from "../../components/CopyButton";
 import { JumpLink } from "../../components/JumpLink";
 
@@ -12,10 +13,11 @@ const CONTACT_LINK =
 export function NoiseBeat() {
   const meta = BEATS[0]!;
   const availability = profile.availability.split(".")[0] ?? profile.availability;
+  const showPoster = useShowPoster();
 
   return (
     <section id="beat-noise" className="beat" aria-labelledby="beat-noise-heading">
-      <BeatPoster id="noise" />
+      {showPoster ? <BeatPoster id="noise" /> : null}
       <div className="beat-scrim" aria-hidden="true" />
       <div className="beat-inner">
         <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)]">
@@ -40,6 +42,7 @@ export function NoiseBeat() {
               </span>
             </p>
             <p className="mt-6 max-w-2xl lead">{meta.body}</p>
+            <p className="beat-caption">{meta.caption}</p>
 
             <div className="mt-8 flex flex-wrap gap-3">
               <JumpLink className="btn btn-primary" targetId="beat-toolkit">

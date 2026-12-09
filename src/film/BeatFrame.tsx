@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { BeatMeta } from "./beats";
 import type { FormationId } from "../lib/formations";
 import { BeatPoster } from "./BeatPoster";
+import { useShowPoster } from "./PosterContext";
 
 const POSTER_FOR: Record<BeatMeta["id"], FormationId> = {
   noise: "noise",
@@ -25,9 +26,10 @@ export function BeatFrame({
 }) {
   const Heading = headingLevel === 1 ? "h1" : "h2";
   const headingId = `beat-${meta.id}-heading`;
+  const showPoster = useShowPoster();
   return (
     <section id={`beat-${meta.id}`} className="beat" aria-labelledby={headingId}>
-      <BeatPoster id={POSTER_FOR[meta.id]} />
+      {showPoster ? <BeatPoster id={POSTER_FOR[meta.id]} /> : null}
       <div className="beat-scrim" aria-hidden="true" />
       <div className="beat-inner">
         <div className="beat-copy">
@@ -40,6 +42,7 @@ export function BeatFrame({
             {meta.headline}
           </Heading>
           <p className="lead mt-5 max-w-2xl">{meta.body}</p>
+          <p className="beat-caption">{meta.caption}</p>
           {children}
         </div>
       </div>
