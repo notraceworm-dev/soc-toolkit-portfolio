@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# The portfolio makes no network requests at runtime; the crawler may index it.
