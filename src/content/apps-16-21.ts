@@ -22,7 +22,7 @@ export const APPS_16_21: AppEntry[] = [
       "Client profiles and contacts are stored locally in the browser; no credentials are collected or transmitted.",
     stack: ["React", "TypeScript", "localStorage"],
     demoUrl: "./apps/multi-client-soc-dashboard/",
-    sourceUrl: "#",
+    sourceUrl: "https://github.com/notraceworm-dev/multi-client-soc-dashboard",
   },
   {
     number: "17",
@@ -44,7 +44,7 @@ export const APPS_16_21: AppEntry[] = [
       "All onboarding data is kept in the browser; the readiness report is exported as a local file.",
     stack: ["React", "TypeScript", "zod", "localStorage"],
     demoUrl: "./apps/log-onboarding-tracker/",
-    sourceUrl: "#",
+    sourceUrl: "https://github.com/notraceworm-dev/log-onboarding-tracker",
   },
   {
     number: "18",
@@ -66,7 +66,7 @@ export const APPS_16_21: AppEntry[] = [
       "Case exports are parsed in the browser; the report is generated and downloaded locally.",
     stack: ["React", "TypeScript", "XLSX", "Charts"],
     demoUrl: "./apps/soc-metrics-report/",
-    sourceUrl: "#",
+    sourceUrl: "https://github.com/notraceworm-dev/soc-metrics-report",
   },
   {
     number: "19",
@@ -88,7 +88,7 @@ export const APPS_16_21: AppEntry[] = [
       "Files are stored in the browser's IndexedDB with a locally computed hash and are never uploaded.",
     stack: ["React", "TypeScript", "IndexedDB", "crypto.subtle"],
     demoUrl: "./apps/audit-evidence-organizer/",
-    sourceUrl: "#",
+    sourceUrl: "https://github.com/notraceworm-dev/audit-evidence-organizer",
   },
   {
     number: "20",
@@ -110,7 +110,7 @@ export const APPS_16_21: AppEntry[] = [
       "Scenarios ship with the app and progress stays local; training never touches a real tenant.",
     stack: ["React", "TypeScript", "zod"],
     demoUrl: "./apps/soc-training-simulator/",
-    sourceUrl: "#",
+    sourceUrl: "https://github.com/notraceworm-dev/soc-training-simulator",
   },
   {
     number: "21",
@@ -132,6 +132,6 @@ export const APPS_16_21: AppEntry[] = [
       "Practice progress and candidate sessions are stored locally; no answer or score is sent anywhere.",
     stack: ["React", "TypeScript", "SM-2", "localStorage"],
     demoUrl: "./apps/soc-interview-bank/",
-    sourceUrl: "#",
+    sourceUrl: "https://github.com/notraceworm-dev/soc-interview-bank",
   },
 ];

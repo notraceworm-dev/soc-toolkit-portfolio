@@ -58,7 +58,7 @@ describe("shipped content", () => {
       expect(appSchema.safeParse(app).success).toBe(true);
       expect(app.features.length).toBeGreaterThanOrEqual(3);
       expect(app.demoUrl).toBe(`./apps/${app.slug}/`);
-      expect(app.sourceUrl).toBe("#");
+      expect(app.sourceUrl).toBe(`https://github.com/notraceworm-dev/${app.slug}`);
       expect(app.icon in ICONS).toBe(true);
       expect(app.problem.toLowerCase()).not.toContain("todo");
     }

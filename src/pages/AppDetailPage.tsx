@@ -36,10 +36,11 @@ export function AppDetailPage({ app }: { app: AppEntry }) {
               Open demo <ExternalLink size={15} aria-hidden="true" />
             </a>
             <a
-              href="#"
-              onClick={(event) => event.preventDefault()}
+              href={app.sourceUrl}
               className="btn"
-              aria-label="Source code (placeholder link)"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Source code for ${app.name} on GitHub`}
             >
               <Code2 size={15} aria-hidden="true" /> Source
             </a>

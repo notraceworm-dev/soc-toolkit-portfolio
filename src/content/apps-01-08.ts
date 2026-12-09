@@ -22,7 +22,7 @@ export const APPS_01_08: AppEntry[] = [
       "The .eml is parsed in a Web Worker inside the tab. Attachments are hashed with the local crypto API and nothing is uploaded.",
     stack: ["React", "TypeScript", "Web Worker", "MIME"],
     demoUrl: "./apps/email-header-analyzer/",
-    sourceUrl: "#",
+    sourceUrl: "https://github.com/notraceworm-dev/email-header-analyzer",
   },
   {
     number: "02",
@@ -44,7 +44,7 @@ export const APPS_01_08: AppEntry[] = [
       "Files are read with the browser FileReader, and extraction, hashing and STIX generation all run locally in a Web Worker.",
     stack: ["React", "TypeScript", "Web Worker", "STIX 2.1"],
     demoUrl: "./apps/ioc-extractor/",
-    sourceUrl: "#",
+    sourceUrl: "https://github.com/notraceworm-dev/ioc-extractor",
   },
   {
     number: "03",
@@ -66,7 +66,7 @@ export const APPS_01_08: AppEntry[] = [
       "Case data stays in localStorage on the analyst's machine; every report and download is generated in the browser.",
     stack: ["React", "TypeScript", "localStorage", "Print CSS"],
     demoUrl: "./apps/incident-report-generator/",
-    sourceUrl: "#",
+    sourceUrl: "https://github.com/notraceworm-dev/incident-report-generator",
   },
   {
     number: "04",
@@ -88,7 +88,7 @@ export const APPS_01_08: AppEntry[] = [
       "The library lives in IndexedDB and every query, edit and export is handled in the page. No telemetry.",
     stack: ["React", "TypeScript", "KQL", "SPL"],
     demoUrl: "./apps/detection-query-library/",
-    sourceUrl: "#",
+    sourceUrl: "https://github.com/notraceworm-dev/detection-query-library",
   },
   {
     number: "05",
@@ -110,7 +110,7 @@ export const APPS_01_08: AppEntry[] = [
       "Runs and notes are stored locally in the browser; the case log is only shared when the analyst exports it.",
     stack: ["React", "TypeScript", "localStorage"],
     demoUrl: "./apps/playbook-runner/",
-    sourceUrl: "#",
+    sourceUrl: "https://github.com/notraceworm-dev/playbook-runner",
   },
   {
     number: "06",
@@ -132,7 +132,7 @@ export const APPS_01_08: AppEntry[] = [
       "The board is stored in localStorage; handover summaries are copied or downloaded, never sent anywhere.",
     stack: ["React", "TypeScript", "localStorage", "Intl time zones"],
     demoUrl: "./apps/shift-handover-board/",
-    sourceUrl: "#",
+    sourceUrl: "https://github.com/notraceworm-dev/shift-handover-board",
   },
   {
     number: "07",
@@ -154,7 +154,7 @@ export const APPS_01_08: AppEntry[] = [
       "Alert text is parsed in the page and triage history is local; no AI service and no network calls.",
     stack: ["React", "TypeScript", "KQL", "SPL"],
     demoUrl: "./apps/alert-triage-assistant/",
-    sourceUrl: "#",
+    sourceUrl: "https://github.com/notraceworm-dev/alert-triage-assistant",
   },
   {
     number: "08",
@@ -176,6 +176,6 @@ export const APPS_01_08: AppEntry[] = [
       "Exports are parsed in a Web Worker and kept in memory; the logs never leave the analyst's browser.",
     stack: ["React", "TypeScript", "Web Worker", "CSV"],
     demoUrl: "./apps/signin-log-analyzer/",
-    sourceUrl: "#",
+    sourceUrl: "https://github.com/notraceworm-dev/signin-log-analyzer",
   },
 ];

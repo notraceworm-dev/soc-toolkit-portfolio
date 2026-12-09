@@ -2,8 +2,7 @@ import type { Profile } from "./types";
 
 /**
  * Owner details, taken from the owner's resume. Edit here; the whole site updates.
- * `github` is left empty until the owner has a public GitHub profile: the GitHub
- * button and contact card are hidden while it is empty.
+ * If `github` is set to an empty string, the GitHub button and contact card are hidden.
  */
 export const profile: Profile = {
   name: "Ajay Kumar Balam",
@@ -17,7 +16,7 @@ export const profile: Profile = {
   contacts: {
     email: "ajaykumarbalam.soc@gmail.com",
     linkedin: "https://www.linkedin.com/in/ajay-kumar-balam",
-    github: "",
+    github: "https://github.com/notraceworm-dev",
   },
   highlights: [
     { value: "7+ yrs", label: "in IT and cybersecurity, 5+ in enterprise and MSSP SOC operations" },

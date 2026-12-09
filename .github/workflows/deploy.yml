@@ -1,8 +1,11 @@
 name: Deploy to GitHub Pages
 
+# Manual only. `npm run assemble` needs the 21 sibling app folders next to this
+# repository, which a plain checkout of this repository does not have. The live
+# site is published from the `gh-pages` branch, built locally with
+# `npm run assemble`. Run this workflow only after adding a step that checks out
+# the sibling app repositories.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

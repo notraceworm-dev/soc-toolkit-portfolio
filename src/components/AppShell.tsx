@@ -63,10 +63,11 @@ export function AppShell({ route, children }: { route: Route; children: ReactNod
               <ShieldCheck size={12} aria-hidden="true" /> Privacy: runs locally
             </span>
             <a
-              href="#"
-              onClick={(event) => event.preventDefault()}
+              href="https://github.com/notraceworm-dev/soc-toolkit-portfolio"
               className="btn btn-ghost"
-              aria-label="Source code (placeholder link)"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Source code for this portfolio on GitHub"
             >
               <Code2 size={15} aria-hidden="true" /> Source
             </a>

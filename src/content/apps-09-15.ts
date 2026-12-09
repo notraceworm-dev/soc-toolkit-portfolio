@@ -22,7 +22,7 @@ export const APPS_09_15: AppEntry[] = [
       "The whole reference ships in the bundle and pasted events are decoded locally. Nothing is looked up online.",
     stack: ["React", "TypeScript", "KQL", "SPL"],
     demoUrl: "./apps/windows-event-reference/",
-    sourceUrl: "#",
+    sourceUrl: "https://github.com/notraceworm-dev/windows-event-reference",
   },
   {
     number: "10",
@@ -44,7 +44,7 @@ export const APPS_09_15: AppEntry[] = [
       "Log files are parsed in a Web Worker on the analyst's machine; no event is ever sent to a server.",
     stack: ["React", "TypeScript", "Web Worker", "Intl time zones"],
     demoUrl: "./apps/incident-timeline-builder/",
-    sourceUrl: "#",
+    sourceUrl: "https://github.com/notraceworm-dev/incident-timeline-builder",
   },
   {
     number: "11",
@@ -66,7 +66,7 @@ export const APPS_09_15: AppEntry[] = [
       "Incident state is stored in the browser only; bridge details and updates are never transmitted by the app.",
     stack: ["React", "TypeScript", "localStorage"],
     demoUrl: "./apps/incident-commander-console/",
-    sourceUrl: "#",
+    sourceUrl: "https://github.com/notraceworm-dev/incident-commander-console",
   },
   {
     number: "12",
@@ -88,7 +88,7 @@ export const APPS_09_15: AppEntry[] = [
       "Contacts and runs are stored locally; printing happens through the browser's own print dialog.",
     stack: ["React", "TypeScript", "localStorage", "Print CSS"],
     demoUrl: "./apps/first-hour-checklists/",
-    sourceUrl: "#",
+    sourceUrl: "https://github.com/notraceworm-dev/first-hour-checklists",
   },
   {
     number: "13",
@@ -110,7 +110,7 @@ export const APPS_09_15: AppEntry[] = [
       "Generation and scoring run entirely in the browser; the protected domain list never leaves the page.",
     stack: ["React", "TypeScript", "IDNA", "Unicode confusables"],
     demoUrl: "./apps/lookalike-domain-checker/",
-    sourceUrl: "#",
+    sourceUrl: "https://github.com/notraceworm-dev/lookalike-domain-checker",
   },
   {
     number: "14",
@@ -132,7 +132,7 @@ export const APPS_09_15: AppEntry[] = [
       "Works on pasted records by default. The optional live lookup is the only network call and stays off until enabled.",
     stack: ["React", "TypeScript", "SPF/DKIM/DMARC", "XML"],
     demoUrl: "./apps/email-auth-record-checker/",
-    sourceUrl: "#",
+    sourceUrl: "https://github.com/notraceworm-dev/email-auth-record-checker",
   },
   {
     number: "15",
@@ -154,6 +154,6 @@ export const APPS_09_15: AppEntry[] = [
       "PDF text extraction runs locally with a bundled worker; advisories and client profiles are never uploaded.",
     stack: ["React", "TypeScript", "pdfjs-dist", "STIX 2.1"],
     demoUrl: "./apps/threat-intel-digest/",
-    sourceUrl: "#",
+    sourceUrl: "https://github.com/notraceworm-dev/threat-intel-digest",
   },
 ];
