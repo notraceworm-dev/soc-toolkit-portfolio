@@ -24,7 +24,7 @@ export function AppDetailPage({ app }: { app: AppEntry }) {
             <span className="badge badge-neutral">App {app.number}</span>
             <span className="badge badge-info">{groupLabel(app.group)}</span>
           </div>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight">{app.name}</h1>
+          <h1 className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">{app.name}</h1>
           <p className="mt-2 max-w-3xl text-base leading-relaxed text-muted">{app.problem}</p>
           <div className="mt-5 flex flex-wrap gap-2">
             <a

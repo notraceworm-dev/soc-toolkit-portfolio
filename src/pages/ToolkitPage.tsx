@@ -54,7 +54,7 @@ export function ToolkitPage() {
         <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent">
           The toolkit
         </p>
-        <h1 className="text-3xl font-semibold tracking-tight">21 apps for the analyst's day</h1>
+        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">21 apps for the analyst's day</h1>
         <p className="mt-3 text-sm leading-relaxed text-muted">
           Search by problem, tool or technique, or narrow by group and tech tag. Every app runs
           locally in the browser and every card opens a page explaining what it solves, who uses

@@ -31,7 +31,7 @@ export function AppShell({ route, children }: { route: Route; children: ReactNod
       <header className="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-x-4 gap-y-2 px-6 py-3">
           <a href="#/" className="flex items-center gap-3 no-underline">
-            <span className="grid h-9 w-9 place-items-center rounded-md border border-line bg-surface font-mono text-xs font-semibold tracking-[0.08em] text-signal">
+            <span className="hidden h-9 w-9 place-items-center rounded-md border border-line bg-surface font-mono text-xs font-semibold tracking-[0.08em] text-signal min-[400px]:grid">
               {initials(profile.name)}
             </span>
             <span>

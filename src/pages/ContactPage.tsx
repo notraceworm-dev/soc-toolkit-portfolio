@@ -30,7 +30,7 @@ export function ContactPage() {
     <div className="space-y-12">
       <header className="max-w-3xl">
         <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent">Contact</p>
-        <h1 className="text-3xl font-semibold tracking-tight">Let's talk</h1>
+        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">Let's talk</h1>
         <p className="mt-3 text-sm leading-relaxed text-muted">
           {profile.availability} There is no form on this site and no backend: choose whichever
           link suits you.

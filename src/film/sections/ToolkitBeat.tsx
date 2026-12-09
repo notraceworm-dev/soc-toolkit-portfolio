@@ -63,14 +63,13 @@ export function ToolkitBeat() {
             <ol className="tool-list">
               {APPS.map((app) => (
                 <li key={app.slug}>
-                  <a
-                    className="tool-row"
-                    href={`#/apps/${app.slug}`}
-                    aria-label={`${app.name} — ${groupLabel(app.group)}`}
-                  >
+                  <a className="tool-row" href={`#/apps/${app.slug}`}>
                     <span className="tool-number">{app.number}</span>
                     <span className="tool-name">{app.name}</span>
-                    <span className="tool-group">{groupShortLabel(app.group)}</span>
+                    <span className="tool-group" aria-hidden="true" title={groupLabel(app.group)}>
+                      {groupShortLabel(app.group)}
+                    </span>
+                    <span className="sr-only">, {groupLabel(app.group)}</span>
                   </a>
                 </li>
               ))}

@@ -1,7 +1,9 @@
 import { Award as AwardIcon, BadgeCheck, CalendarRange } from "lucide-react";
 import { awards, certifications, experience } from "../content/experience";
+import { skillGroups } from "../content/skills";
 import { formatMonthRange } from "../lib/format";
 import { SectionHeading } from "../components/AppCard";
+import { SkillsGrid } from "../components/home/SkillsGrid";
 
 export function ExperiencePage() {
   return (
@@ -10,7 +12,7 @@ export function ExperiencePage() {
         <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent">
           Experience
         </p>
-        <h1 className="text-3xl font-semibold tracking-tight">Where I have done the work</h1>
+        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">Where I have done the work</h1>
         <p className="mt-3 text-sm leading-relaxed text-muted">
           From IT support to leading P1/P2 incident response for Fortune 500 clients: enterprise
           and MSSP SOC roles since 2020.
@@ -63,6 +65,8 @@ export function ExperiencePage() {
           ))}
         </ol>
       </section>
+
+      <SkillsGrid groups={skillGroups} />
 
       <section aria-labelledby="certs-heading">
         <SectionHeading id="certs-heading" eyebrow="Credentials" title="Certifications">
