@@ -64,6 +64,8 @@ export function planBuild(apps, options = {}) {
   for (const app of apps) {
     if (app.folder === SELF_FOLDER) {
       skipped.push({ folder: app.folder, reason: "this portfolio itself" });
+    } else if (app.slug.startsWith("portfolio-")) {
+      skipped.push({ folder: app.folder, reason: "design/research folder, not a toolkit app" });
     } else if (!app.hasPackageJson) {
       skipped.push({ folder: app.folder, reason: "no package.json" });
     } else if (only.length > 0 && !only.includes(app.slug) && !only.includes(app.folder)) {

@@ -93,6 +93,7 @@ describe("planBuild", () => {
     await makeApp("02-ioc-extractor", { pkg: true });
     await makeApp("03-incident-report-generator");
     await makeApp("24-soc-toolkit-portfolio", { pkg: true });
+    await makeApp("27-portfolio-3d-research", { pkg: true });
     const apps = await discoverSiblingApps(root);
 
     const full = planBuild(apps);
@@ -100,6 +101,7 @@ describe("planBuild", () => {
     expect(full.skipped).toEqual([
       { folder: "03-incident-report-generator", reason: "no package.json" },
       { folder: "24-soc-toolkit-portfolio", reason: "this portfolio itself" },
+      { folder: "27-portfolio-3d-research", reason: "design/research folder, not a toolkit app" },
     ]);
 
     const only = planBuild(apps, { only: ["ioc-extractor"] });

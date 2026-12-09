@@ -45,11 +45,14 @@ describe("shipped content", () => {
     try {
       siblingSlugs = readdirSync(parent, { withFileTypes: true })
         .filter((entry) => entry.isDirectory() && /^\d{2}-/.test(entry.name))
-        .filter(
-          (entry) =>
-            entry.name.replace(/^\d{2}-/, "") !== "soc-toolkit-portfolio" &&
-            existsSync(resolve(parent, entry.name, "package.json")),
-        )
+        .filter((entry) => {
+          const slug = entry.name.replace(/^\d{2}-/, "");
+          return (
+            slug !== "soc-toolkit-portfolio" &&
+            !slug.startsWith("portfolio-") &&
+            existsSync(resolve(parent, entry.name, "package.json"))
+          );
+        })
         .map((entry) => entry.name.replace(/^\d{2}-/, ""));
     } catch {
       siblingSlugs = [];
