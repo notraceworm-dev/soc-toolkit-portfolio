@@ -2,6 +2,9 @@ import { ArrowRight, Code2, Mail, MapPin, BriefcaseBusiness, Sparkles } from "lu
 import type { Profile } from "../../content/types";
 import { CopyButton } from "../CopyButton";
 
+const CONTACT_LINK =
+  "inline-flex items-center gap-2 rounded-md px-1 py-0.5 text-muted no-underline transition-colors hover:text-fg focus-visible:text-fg";
+
 export function Hero({ profile }: { profile: Profile }) {
   const { contacts } = profile;
 
@@ -47,32 +50,40 @@ export function Hero({ profile }: { profile: Profile }) {
             </p>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{profile.bio}</p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8">
               <a className="btn btn-primary" href="#/toolkit">
                 View the SOC Toolkit <ArrowRight size={16} aria-hidden="true" />
               </a>
-              <a className="btn" href="#/contact">
-                <Mail size={16} aria-hidden="true" /> Contact
-              </a>
-              <a className="btn btn-ghost" href={contacts.linkedin} target="_blank" rel="noopener noreferrer">
-                <BriefcaseBusiness size={16} aria-hidden="true" /> LinkedIn
-              </a>
-              {contacts.github ? (
-                <a className="btn btn-ghost" href={contacts.github} target="_blank" rel="noopener noreferrer">
-                  <Code2 size={16} aria-hidden="true" /> GitHub
-                </a>
-              ) : null}
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-2 text-sm text-muted">
-              <span className="font-mono text-xs">{contacts.email}</span>
-              <CopyButton
-                value={contacts.email}
-                label="Copy email address"
-                buttonText="Copy"
-                className="btn btn-ghost !px-2 !py-1"
-              />
-            </div>
+            <ul className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm" aria-label="Contact links">
+              <li className="flex items-center gap-1">
+                <a className={CONTACT_LINK} href={`mailto:${contacts.email}`}>
+                  <Mail size={17} className="text-accent" aria-hidden="true" />
+                  <span>{contacts.email}</span>
+                </a>
+                <CopyButton
+                  value={contacts.email}
+                  label="Copy email address"
+                  buttonText="Copy"
+                  className="btn btn-ghost !px-2 !py-1"
+                />
+              </li>
+              <li>
+                <a className={CONTACT_LINK} href={contacts.linkedin} target="_blank" rel="noopener noreferrer">
+                  <BriefcaseBusiness size={17} className="text-accent" aria-hidden="true" />
+                  <span>LinkedIn</span>
+                </a>
+              </li>
+              {contacts.github ? (
+                <li>
+                  <a className={CONTACT_LINK} href={contacts.github} target="_blank" rel="noopener noreferrer">
+                    <Code2 size={17} className="text-accent" aria-hidden="true" />
+                    <span>GitHub</span>
+                  </a>
+                </li>
+              ) : null}
+            </ul>
           </div>
 
           <div className="grid grid-cols-2 gap-3">

@@ -2,14 +2,14 @@ import { profile } from "../content/profile";
 import { skillGroups } from "../content/skills";
 import { awards, certifications } from "../content/experience";
 import { Hero } from "../components/home/Hero";
-import { ToolkitByGroup } from "../components/home/ToolkitByGroup";
+import { FeaturedToolkit } from "../components/home/FeaturedToolkit";
 import { Credentials, SkillsGrid } from "../components/home/SkillsGrid";
 
 export function HomePage() {
   return (
     <div className="space-y-16">
       <Hero profile={profile} />
-      <ToolkitByGroup />
+      <FeaturedToolkit />
       <SkillsGrid groups={skillGroups} />
       <Credentials certifications={certifications} awards={awards} />
       <section className="card flex flex-wrap items-center justify-between gap-4">

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "../App";
 
@@ -8,7 +8,7 @@ function renderAt(hash: string) {
 }
 
 describe("home page", () => {
-  it("shows the hero without a placeholder notice and 21 app cards", () => {
+  it("shows the hero, the contact icon row and three featured tools", () => {
     const { container } = renderAt("#/");
     expect(screen.getByRole("heading", { level: 1, name: "Ajay Kumar Balam" })).toBeInTheDocument();
     expect(screen.queryByText(/demo content/i)).toBeNull();
@@ -17,8 +17,27 @@ describe("home page", () => {
       "#/toolkit",
     );
 
-    expect(container.querySelectorAll('a[href^="#/apps/"]')).toHaveLength(21);
-    expect(screen.getByRole("heading", { name: "21 local tools, one workflow" })).toBeInTheDocument();
+    // Only the three featured tools appear on the home page; the full list is on #/toolkit.
+    expect(container.querySelectorAll('a[href^="#/apps/"]')).toHaveLength(3);
+    expect(
+      screen.getByRole("heading", { name: "21 SOC tools designed and delivered with AI coding agents" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /view all 21 tools/i })).toHaveAttribute("href", "#/toolkit");
+
+    const contacts = within(screen.getByRole("list", { name: "Contact links" }));
+    expect(contacts.getByRole("link", { name: /ajaykumarbalam\.soc@gmail\.com/ })).toHaveAttribute(
+      "href",
+      "mailto:ajaykumarbalam.soc@gmail.com",
+    );
+    expect(contacts.getByRole("link", { name: /linkedin/i })).toHaveAttribute(
+      "href",
+      "https://www.linkedin.com/in/ajay-kumar-balam",
+    );
+    expect(contacts.getByRole("link", { name: /github/i })).toHaveAttribute(
+      "href",
+      "https://github.com/notraceworm-dev",
+    );
+    expect(screen.queryByText(/\+91/)).toBeNull();
   });
 
   it("shows the skills groups and certifications", () => {
