@@ -1,0 +1,55 @@
+import {
+  ArrowRightLeft,
+  BookOpenText,
+  ChartColumn,
+  Copy,
+  FileText,
+  Fingerprint,
+  FolderCheck,
+  GanttChart,
+  GraduationCap,
+  LayoutDashboard,
+  LibraryBig,
+  ListChecks,
+  MailSearch,
+  MessagesSquare,
+  Newspaper,
+  PlugZap,
+  RadioTower,
+  ScanSearch,
+  ShieldCheck,
+  Siren,
+  Timer,
+  UserRound,
+  type LucideIcon,
+} from "lucide-react";
+
+/**
+ * Explicit map keeps the icon set tree-shakeable: only the icons named in the
+ * content data (plus the site icon) end up in the bundle. Brand icons do not
+ * exist in lucide, so contact links use generic icons with text labels.
+ */
+export const ICONS: Record<string, LucideIcon> = {
+  ArrowRightLeft,
+  BookOpenText,
+  ChartColumn,
+  Copy,
+  FileText,
+  Fingerprint,
+  FolderCheck,
+  GanttChart,
+  GraduationCap,
+  LayoutDashboard,
+  LibraryBig,
+  ListChecks,
+  MailSearch,
+  MessagesSquare,
+  Newspaper,
+  PlugZap,
+  RadioTower,
+  ScanSearch,
+  ShieldCheck,
+  Siren,
+  Timer,
+  UserRound,
+};

@@ -1,0 +1,91 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { App } from "../App";
+
+function renderAt(hash: string) {
+  window.location.hash = hash;
+  return render(<App />);
+}
+
+describe("home page", () => {
+  it("shows the hero, placeholder notice and 21 app cards", () => {
+    const { container } = renderAt("#/");
+    expect(screen.getByRole("heading", { level: 1, name: "Your Name" })).toBeInTheDocument();
+    expect(screen.getByText(/demo content/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /view the soc toolkit/i })).toHaveAttribute(
+      "href",
+      "#/toolkit",
+    );
+
+    expect(container.querySelectorAll('a[href^="#/apps/"]')).toHaveLength(21);
+    expect(screen.getByRole("heading", { name: "21 local tools, one workflow" })).toBeInTheDocument();
+  });
+
+  it("shows the skills groups and certifications", () => {
+    renderAt("#/");
+    expect(screen.getByRole("heading", { name: "What I work with" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /certifications & awards/i })).toBeInTheDocument();
+    expect(screen.getByText("Microsoft Sentinel")).toBeInTheDocument();
+    expect(screen.getByText(/SC-200/)).toBeInTheDocument();
+  });
+});
+
+describe("experience page", () => {
+  it("renders the timeline with formatted months", () => {
+    renderAt("#/experience");
+    expect(
+      screen.getByRole("heading", { level: 1, name: /where i have done the work/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Senior SOC Analyst — replace with your own")).toBeInTheDocument();
+    expect(screen.getByText("Jan 2022 – Present")).toBeInTheDocument();
+  });
+});
+
+describe("contact page", () => {
+  beforeEach(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: vi.fn().mockResolvedValue(undefined) },
+    });
+  });
+
+  it("renders contact links without a form and opens external links safely", () => {
+    renderAt("#/contact");
+    expect(screen.getByRole("heading", { level: 1, name: "Let's talk" })).toBeInTheDocument();
+    expect(document.querySelector("form")).toBeNull();
+
+    expect(screen.getByRole("link", { name: /open email/i })).toHaveAttribute(
+      "href",
+      "mailto:you@example.com",
+    );
+    const linkedin = screen.getByRole("link", { name: /open linkedin/i });
+    expect(linkedin).toHaveAttribute("target", "_blank");
+    expect(linkedin).toHaveAttribute("rel", "noopener noreferrer");
+  });
+
+  it("copies the email address with a visible confirmation", async () => {
+    renderAt("#/contact");
+
+    fireEvent.click(screen.getByRole("button", { name: "Copy email" }));
+    expect(await screen.findByText("Copied")).toBeInTheDocument();
+    expect(navigator.clipboard.writeText).toHaveBeenCalledWith("you@example.com");
+  });
+});
+
+describe("app detail page", () => {
+  it("shows features, privacy and stack", () => {
+    renderAt("#/apps/email-header-analyzer");
+    expect(screen.getByRole("heading", { name: "What it does" })).toBeInTheDocument();
+    expect(screen.getByText(/how it protects privacy/i)).toBeInTheDocument();
+    expect(screen.getByText(/hashed with the local crypto API/i)).toBeInTheDocument();
+    expect(screen.getAllByText("Web Worker").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Threat intel & email security").length).toBeGreaterThan(0);
+  });
+
+  it("falls back to a placeholder when the screenshot is missing", () => {
+    renderAt("#/apps/email-header-analyzer");
+    const image = screen.getByRole("img", { name: /screenshot of the/i });
+    fireEvent.error(image);
+    expect(screen.getByText(/screenshot coming when the app is published/i)).toBeInTheDocument();
+  });
+});
