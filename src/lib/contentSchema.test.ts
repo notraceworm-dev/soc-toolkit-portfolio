@@ -1,4 +1,4 @@
-import { readdirSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -43,9 +43,14 @@ describe("shipped content", () => {
     const parent = resolve(here, "../../..");
     let siblingSlugs: string[];
     try {
-      siblingSlugs = readdirSync(parent)
-        .map((name) => /^\d{2}-(.+)$/.exec(name)?.[1])
-        .filter((name): name is string => Boolean(name) && name !== "soc-toolkit-portfolio");
+      siblingSlugs = readdirSync(parent, { withFileTypes: true })
+        .filter((entry) => entry.isDirectory() && /^\d{2}-/.test(entry.name))
+        .filter(
+          (entry) =>
+            entry.name.replace(/^\d{2}-/, "") !== "soc-toolkit-portfolio" &&
+            existsSync(resolve(parent, entry.name, "package.json")),
+        )
+        .map((entry) => entry.name.replace(/^\d{2}-/, ""));
     } catch {
       siblingSlugs = [];
     }

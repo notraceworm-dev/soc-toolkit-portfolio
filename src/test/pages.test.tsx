@@ -1,6 +1,10 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "../App";
+import { APPS } from "../content/apps";
+import { HOME_READOUT } from "../content/film";
+import { TOOLKIT_STATEMENT } from "../content/featured";
 
 function renderAt(hash: string) {
   window.location.hash = hash;
@@ -8,21 +12,14 @@ function renderAt(hash: string) {
 }
 
 describe("home page", () => {
-  it("shows the hero, the contact icon row and three featured tools", () => {
-    const { container } = renderAt("#/");
+  it("shows the name, thesis, availability, highlights and contact links", () => {
+    renderAt("#/");
     expect(screen.getByRole("heading", { level: 1, name: "Ajay Kumar Balam" })).toBeInTheDocument();
-    expect(screen.queryByText(/demo content/i)).toBeNull();
-    expect(screen.getByRole("link", { name: /view the soc toolkit/i })).toHaveAttribute(
-      "href",
-      "#/toolkit",
-    );
-
-    // Only the three featured tools appear on the home page; the full list is on #/toolkit.
-    expect(container.querySelectorAll('a[href^="#/apps/"]')).toHaveLength(3);
-    expect(
-      screen.getByRole("heading", { name: "21 SOC tools designed and delivered with AI coding agents" }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /view all 21 tools/i })).toHaveAttribute("href", "#/toolkit");
+    expect(screen.getByText(/I run investigations end to end/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Available to join immediately/i).length).toBeGreaterThan(0);
+    for (const row of HOME_READOUT) {
+      expect(screen.getAllByText(row.label).length).toBeGreaterThan(0);
+    }
 
     const contacts = within(screen.getByRole("list", { name: "Contact links" }));
     expect(contacts.getByRole("link", { name: /ajaykumarbalam\.soc@gmail\.com/ })).toHaveAttribute(
@@ -40,12 +37,46 @@ describe("home page", () => {
     expect(screen.queryByText(/\+91/)).toBeNull();
   });
 
-  it("shows the skills groups and certifications", () => {
-    renderAt("#/");
-    expect(screen.getByRole("heading", { name: "What I work with" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /certifications & awards/i })).toBeInTheDocument();
-    expect(screen.getByText("Microsoft Sentinel")).toBeInTheDocument();
+  it("renders all six beats, the 21-tool list and the three featured demos", () => {
+    const { container } = renderAt("#/");
+    for (const id of ["noise", "triage", "incident", "detection", "toolkit", "hand-off"]) {
+      expect(document.getElementById(`beat-${id}`)).toBeInTheDocument();
+    }
+
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Four surfaces, one picture." }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Process, not a story." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "The query is the evidence." })).toBeInTheDocument();
+
+    // 21 rows in the real DOM list, plus three featured "Details" links.
+    expect(container.querySelectorAll('a[href^="#/apps/"]')).toHaveLength(APPS.length + 3);
+    for (const app of APPS) {
+      expect(screen.getAllByText(app.name).length).toBeGreaterThan(0);
+    }
+    expect(container.querySelectorAll('a[href^="./apps/"]')).toHaveLength(3);
+
+    expect(screen.getByText(/where ResultType != 0/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /copy query/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: TOOLKIT_STATEMENT.title })).toBeInTheDocument();
+    expect(screen.getAllByText(/SOC playbooks authored/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/SC-200/)).toBeInTheDocument();
+    expect(screen.getByText(/Vaco Star of the Year/i)).toBeInTheDocument();
+  });
+
+  it("reaches a mailto link within 12 Tabs from the top of the document", async () => {
+    const user = userEvent.setup();
+    renderAt("#/");
+    let reached = false;
+    for (let i = 0; i < 12; i += 1) {
+      await user.tab();
+      const active = document.activeElement;
+      if (active instanceof HTMLAnchorElement && active.href.startsWith("mailto:")) {
+        reached = true;
+        break;
+      }
+    }
+    expect(reached).toBe(true);
   });
 });
 
