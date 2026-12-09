@@ -4,7 +4,6 @@ import { createField } from "./field/renderer";
 export interface StartFilmOptions {
   canvas: HTMLCanvasElement;
   film: HTMLElement;
-  onBeat?: (beat: number) => void;
   onFailure?: () => void;
 }
 
@@ -14,7 +13,9 @@ export interface StartFilmOptions {
  */
 export function startFilm(options: StartFilmOptions): () => void {
   const field = createField(options.canvas, { onFailure: options.onFailure });
-  const conductor = startConductor(options.film, (progress) => field.setProgress(progress), options.onBeat ?? (() => {}));
+  const conductor = startConductor(options.film, (beatPosition) =>
+    field.setBeatPosition(beatPosition),
+  );
   return () => {
     conductor.stop();
     field.dispose();
