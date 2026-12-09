@@ -77,9 +77,7 @@ export function ContactPage() {
           <ul className="mt-3 space-y-3 text-sm text-muted">
             <li className="flex gap-2">
               <MapPin size={16} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
-              <span>
-                Based in {profile.location}. Open to remote and hybrid roles.
-              </span>
+              <span>Based in {profile.location}.</span>
             </li>
             <li className="flex gap-2">
               <Clock size={16} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
