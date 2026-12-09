@@ -44,3 +44,17 @@ export const GROUPS: GroupDefinition[] = [
 export function groupLabel(key: GroupKey): string {
   return GROUPS.find((group) => group.key === key)?.label ?? key;
 }
+
+const SHORT_LABELS: Record<GroupKey, string> = {
+  "core-workbench": "Core",
+  "daily-operations": "Ops",
+  "incident-response": "IR",
+  "threat-intel-email": "Email",
+  "mssp-client": "MSSP",
+  "team-mentoring": "Team",
+};
+
+/** Compact label for dense lists; the full label stays available to assistive tech. */
+export function groupShortLabel(key: GroupKey): string {
+  return SHORT_LABELS[key];
+}
