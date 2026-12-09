@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="SOC Toolkit">
-  <rect width="64" height="64" rx="14" fill="#0b0f17"/>
-  <path d="M32 9 51 16v14c0 12-8 20-19 25C21 50 13 42 13 30V16Z" fill="#111827" stroke="#38bdf8" stroke-width="2.5"/>
-  <path d="M23 28l6 6-6 6" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M33 40h9" stroke="#e6ebf5" stroke-width="3.2" stroke-linecap="round"/>
+  <rect width="64" height="64" rx="14" fill="#070b10"/>
+  <path d="M32 9 51 16v14c0 12-8 20-19 25C21 50 13 42 13 30V16Z" fill="#0c1219" stroke="#3be0c0" stroke-width="2.5"/>
+  <path d="M23 28l6 6-6 6" fill="none" stroke="#3be0c0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M33 40h9" stroke="#e8eef6" stroke-width="3.2" stroke-linecap="round"/>
 </svg>
