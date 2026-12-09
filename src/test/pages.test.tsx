@@ -8,10 +8,10 @@ function renderAt(hash: string) {
 }
 
 describe("home page", () => {
-  it("shows the hero, placeholder notice and 21 app cards", () => {
+  it("shows the hero without a placeholder notice and 21 app cards", () => {
     const { container } = renderAt("#/");
-    expect(screen.getByRole("heading", { level: 1, name: "Your Name" })).toBeInTheDocument();
-    expect(screen.getByText(/demo content/i)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Ajay Kumar Balam" })).toBeInTheDocument();
+    expect(screen.queryByText(/demo content/i)).toBeNull();
     expect(screen.getByRole("link", { name: /view the soc toolkit/i })).toHaveAttribute(
       "href",
       "#/toolkit",
@@ -36,8 +36,8 @@ describe("experience page", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: /where i have done the work/i }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Senior SOC Analyst — replace with your own")).toBeInTheDocument();
-    expect(screen.getByText("Jan 2022 – Present")).toBeInTheDocument();
+    expect(screen.getByText("Senior Analyst - Security Operations Center")).toBeInTheDocument();
+    expect(screen.getByText("Jun 2023 – Sep 2025")).toBeInTheDocument();
   });
 });
 
@@ -56,7 +56,7 @@ describe("contact page", () => {
 
     expect(screen.getByRole("link", { name: /open email/i })).toHaveAttribute(
       "href",
-      "mailto:you@example.com",
+      "mailto:ajaykumarbalam.soc@gmail.com",
     );
     const linkedin = screen.getByRole("link", { name: /open linkedin/i });
     expect(linkedin).toHaveAttribute("target", "_blank");
@@ -68,7 +68,7 @@ describe("contact page", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Copy email" }));
     expect(await screen.findByText("Copied")).toBeInTheDocument();
-    expect(navigator.clipboard.writeText).toHaveBeenCalledWith("you@example.com");
+    expect(navigator.clipboard.writeText).toHaveBeenCalledWith("ajaykumarbalam.soc@gmail.com");
   });
 });
 

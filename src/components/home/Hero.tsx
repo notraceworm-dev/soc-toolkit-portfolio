@@ -57,9 +57,11 @@ export function Hero({ profile }: { profile: Profile }) {
               <a className="btn btn-ghost" href={contacts.linkedin} target="_blank" rel="noopener noreferrer">
                 <BriefcaseBusiness size={16} aria-hidden="true" /> LinkedIn
               </a>
-              <a className="btn btn-ghost" href={contacts.github} target="_blank" rel="noopener noreferrer">
-                <Code2 size={16} aria-hidden="true" /> GitHub
-              </a>
+              {contacts.github ? (
+                <a className="btn btn-ghost" href={contacts.github} target="_blank" rel="noopener noreferrer">
+                  <Code2 size={16} aria-hidden="true" /> GitHub
+                </a>
+              ) : null}
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-2 text-sm text-muted">

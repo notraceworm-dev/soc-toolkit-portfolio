@@ -33,7 +33,7 @@ export function ContactPage() {
         <h1 className="text-3xl font-semibold tracking-tight">Let's talk</h1>
         <p className="mt-3 text-sm leading-relaxed text-muted">
           {profile.availability} There is no form on this site and no backend: choose whichever
-          link suits you. Every address here is a placeholder until the owner replaces it.
+          link suits you.
         </p>
       </header>
 
@@ -41,7 +41,7 @@ export function ContactPage() {
         <h2 id="links-heading" className="sr-only">
           Contact links
         </h2>
-        {CONTACT_CARDS.map((card) => {
+        {CONTACT_CARDS.filter((card) => contacts[card.key] !== "").map((card) => {
           const Icon = card.icon;
           const value = contacts[card.key];
           const href = card.key === "email" ? `mailto:${value}` : value;
@@ -83,10 +83,7 @@ export function ContactPage() {
             </li>
             <li className="flex gap-2">
               <Clock size={16} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
-              <span>
-                I reply within two working days. For live incidents, say so in the subject and I
-                will prioritise it.
-              </span>
+              <span>Available to join immediately.</span>
             </li>
             <li className="flex gap-2">
               <Mail size={16} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
@@ -101,14 +98,11 @@ export function ContactPage() {
         <div className="card">
           <h2 className="text-base font-semibold">What I am looking for</h2>
           <ul className="mt-3 space-y-2 text-sm text-muted">
-            <li>Senior SOC, detection engineering or incident response roles.</li>
-            <li>Teams that treat detection content and documentation as engineering work.</li>
-            <li>MSSP or in-house environments with real incident ownership.</li>
-            <li>Mentoring responsibilities, or the chance to build them.</li>
+            <li>Senior SOC analyst, incident response or detection engineering roles.</li>
+            <li>MSSP or in-house SOC environments with real incident ownership.</li>
+            <li>Work across SIEM, endpoint, identity, email and cloud investigations.</li>
+            <li>Mentoring and playbook development alongside hands-on cases.</li>
           </ul>
-          <p className="mt-4 text-xs text-faint">
-            Placeholder text — replace with your own availability and preferences.
-          </p>
         </div>
       </section>
 

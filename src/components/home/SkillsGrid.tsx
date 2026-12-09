@@ -6,8 +6,8 @@ export function SkillsGrid({ groups }: { groups: SkillGroup[] }) {
   return (
     <section aria-labelledby="skills-heading">
       <SectionHeading id="skills-heading" eyebrow="Skills" title="What I work with">
-        Placeholder groupings typical of a senior SOC analyst. Review every line and keep only what
-        you can defend in an interview.
+        The tools and techniques I use day to day across SIEM, endpoint, email, identity and
+        cloud investigations.
       </SectionHeading>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {groups.map((group) => (
@@ -41,7 +41,7 @@ export function Credentials({
   return (
     <section aria-labelledby="credentials-heading">
       <SectionHeading id="credentials-heading" eyebrow="Credentials" title="Certifications & awards">
-        Placeholder entries — replace with your own certifications and awards.
+        Industry certifications and recognition from client engagements.
       </SectionHeading>
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="card">
@@ -53,7 +53,8 @@ export function Credentials({
                 <div>
                   <p className="text-sm font-medium text-fg">{cert.name}</p>
                   <p className="text-xs text-muted">
-                    {cert.issuer} · {cert.year}
+                    {cert.issuer}
+                    {cert.year ? ` · ${cert.year}` : ""}
                     {cert.note ? ` · ${cert.note}` : ""}
                   </p>
                 </div>
@@ -73,7 +74,8 @@ export function Credentials({
                   <div>
                     <p className="text-sm font-medium text-fg">{award.name}</p>
                     <p className="text-xs text-muted">
-                      {award.issuer} · {award.year}
+                      {award.issuer}
+                      {award.year ? ` · ${award.year}` : ""}
                       {award.note ? ` · ${award.note}` : ""}
                     </p>
                   </div>

@@ -64,15 +64,27 @@ describe("shipped content", () => {
     }
   });
 
-  it("keeps personal details as clearly marked placeholders", () => {
-    expect(profile.isPlaceholder).toBe(true);
-    expect(profile.name).toBe("Your Name");
-    expect(profile.contacts.email).toBe("you@example.com");
+  it("ships the owner's real details, with no placeholder left", () => {
+    expect(profile.isPlaceholder).toBe(false);
+    expect(profile.name).toBe("Ajay Kumar Balam");
+    expect(profile.contacts.email).toBe("ajaykumarbalam.soc@gmail.com");
     expect(profileSchema.safeParse(profile).success).toBe(true);
+    const { isPlaceholder: _flag, ...details } = profile;
+    const text = JSON.stringify({ details, experience, certifications, awards, skillGroups });
+    expect(text).not.toMatch(/placeholder|your name|you@example|replace with your own|contoso/i);
   });
 
-  it("validates the placeholder skills, experience and certifications", () => {
-    expect(skillGroups.length).toBeGreaterThanOrEqual(7);
+  it("accepts an empty GitHub link but rejects a non-https one", () => {
+    expect(profileSchema.safeParse({ ...profile, contacts: { ...profile.contacts, github: "" } }).success).toBe(true);
+    expect(
+      profileSchema.safeParse({ ...profile, contacts: { ...profile.contacts, github: "http://github.com/x" } }).success,
+    ).toBe(false);
+  });
+
+  it("validates the skills, experience and certifications", () => {
+    expect(skillGroups.length).toBeGreaterThanOrEqual(6);
+    expect(experience.map((entry) => entry.organisation)).toContain("Accenture");
+    expect(certifications.map((cert) => cert.name)).toContain("CompTIA Security+");
     for (const group of skillGroups) expect(skillGroupSchema.safeParse(group).success).toBe(true);
     for (const entry of experience) expect(experienceSchema.safeParse(entry).success).toBe(true);
     for (const cert of certifications) expect(certificationSchema.safeParse(cert).success).toBe(true);

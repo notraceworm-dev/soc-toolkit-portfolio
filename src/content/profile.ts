@@ -1,29 +1,29 @@
 import type { Profile } from "./types";
 
 /**
- * PLACEHOLDER CONTENT — replace every value below with your own details.
- * Nothing here describes a real person, employer or client. While
- * `isPlaceholder` is true the site shows a small "demo content" notice.
+ * Owner details, taken from the owner's resume. Edit here; the whole site updates.
+ * `github` is left empty until the owner has a public GitHub profile: the GitHub
+ * button and contact card are hidden while it is empty.
  */
 export const profile: Profile = {
-  name: "Your Name",
+  name: "Ajay Kumar Balam",
   title: "Senior SOC Analyst",
-  location: "Your City, Country",
-  bio: "Senior security operations analyst with experience across managed detection and response, phishing and BEC investigations, detection engineering and incident command. I build small, offline tools that remove repetitive work from the analyst's day and leave a clean audit trail behind.",
+  location: "Visakhapatnam, India",
+  bio: "Senior SOC analyst with 7+ years in IT and cybersecurity, including 5+ years in enterprise and MSSP SOC operations. I have led P1/P2 incident response, containment coordination and root cause analysis, and I work across threat hunting, detection tuning, SIEM onboarding and email security for financial services, healthcare and technology clients, combining endpoint, identity, email and cloud evidence to investigate threats and guide remediation.",
   valueProposition:
     "I run investigations end to end and turn what I learn into detections, playbooks and tooling the whole SOC can use.",
-  availability: "Open to senior SOC, detection engineering and incident response roles.",
+  availability:
+    "Available to join immediately. Open to senior SOC analyst, incident response and detection engineering roles.",
   contacts: {
-    email: "you@example.com",
-    linkedin: "https://www.linkedin.com/in/your-profile",
-    github: "https://github.com/your-username",
+    email: "ajaykumarbalam.soc@gmail.com",
+    linkedin: "https://www.linkedin.com/in/ajay-kumar-balam",
+    github: "",
   },
-  // PLACEHOLDER: replace these numbers with your own, verifiable figures.
   highlights: [
-    { value: "6+ yrs", label: "in security operations and incident response" },
-    { value: "21", label: "offline analyst tools designed and built" },
-    { value: "5", label: "enterprise clients supported concurrently" },
-    { value: "40+", label: "detections authored and tuned" },
+    { value: "7+ yrs", label: "in IT and cybersecurity, 5+ in enterprise and MSSP SOC operations" },
+    { value: "5", label: "concurrent Fortune 500 clients supported" },
+    { value: "25+", label: "SOC playbooks authored" },
+    { value: "21", label: "offline analyst tools in the SOC Toolkit" },
   ],
-  isPlaceholder: true,
+  isPlaceholder: false,
 };

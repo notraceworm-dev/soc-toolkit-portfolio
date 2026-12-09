@@ -10,7 +10,7 @@ function renderAt(hash: string) {
 describe("hash routing", () => {
   it("renders the home page at #/", () => {
     renderAt("#/");
-    expect(screen.getByRole("heading", { level: 1, name: "Your Name" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Ajay Kumar Balam" })).toBeInTheDocument();
     expect(screen.getAllByText("Privacy: runs locally").length).toBeGreaterThan(0);
   });
 
@@ -49,7 +49,7 @@ describe("hash routing", () => {
 
   it("navigates when the hash changes", async () => {
     renderAt("#/");
-    expect(screen.getByRole("heading", { level: 1, name: "Your Name" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Ajay Kumar Balam" })).toBeInTheDocument();
 
     act(() => {
       window.location.hash = "#/experience";

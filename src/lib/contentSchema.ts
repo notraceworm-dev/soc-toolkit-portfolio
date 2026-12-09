@@ -52,7 +52,8 @@ export const profileSchema = z
     contacts: z.object({
       email: z.string().email(),
       linkedin: z.url().startsWith("https://"),
-      github: z.url().startsWith("https://"),
+      // Empty until the owner has a public GitHub profile; the GitHub links are then hidden.
+    github: z.union([z.literal(""), z.url().startsWith("https://")]),
     }),
     highlights: z.array(highlightSchema).min(1).max(6),
     isPlaceholder: z.boolean(),
@@ -84,7 +85,7 @@ export const certificationSchema = z
   .object({
     name: nonEmpty,
     issuer: nonEmpty,
-    year: z.string().regex(/^\d{4}$/),
+    year: z.string().regex(/^\d{4}$/).optional(),
     note: z.string().optional(),
   })
   .strict();

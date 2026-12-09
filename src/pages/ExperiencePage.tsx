@@ -12,9 +12,8 @@ export function ExperiencePage() {
         </p>
         <h1 className="text-3xl font-semibold tracking-tight">Where I have done the work</h1>
         <p className="mt-3 text-sm leading-relaxed text-muted">
-          A placeholder timeline with one example role. Replace{" "}
-          <span className="font-mono text-fg">src/content/experience.ts</span> with your own roles,
-          results and dates — the page updates automatically.
+          From IT support to leading P1/P2 incident response for Fortune 500 clients: enterprise
+          and MSSP SOC roles since 2020.
         </p>
       </header>
 
@@ -67,7 +66,7 @@ export function ExperiencePage() {
 
       <section aria-labelledby="certs-heading">
         <SectionHeading id="certs-heading" eyebrow="Credentials" title="Certifications">
-          Placeholder — replace with your own certifications.
+          Microsoft and CompTIA security certifications.
         </SectionHeading>
         <div className="grid gap-4 md:grid-cols-2">
           {certifications.map((cert) => (
@@ -76,7 +75,8 @@ export function ExperiencePage() {
               <div>
                 <h3 className="text-sm font-semibold">{cert.name}</h3>
                 <p className="mt-1 text-xs text-muted">
-                  {cert.issuer} · {cert.year}
+                  {cert.issuer}
+                  {cert.year ? ` · ${cert.year}` : ""}
                 </p>
                 {cert.note ? <p className="mt-2 text-xs text-faint">{cert.note}</p> : null}
               </div>
@@ -87,7 +87,7 @@ export function ExperiencePage() {
 
       <section aria-labelledby="awards-heading">
         <SectionHeading id="awards-heading" eyebrow="Recognition" title="Awards">
-          Placeholder — replace or remove.
+          Recognition from client engagements.
         </SectionHeading>
         {awards.length === 0 ? (
           <p className="text-sm text-muted">No awards added yet.</p>
@@ -99,7 +99,8 @@ export function ExperiencePage() {
                 <div>
                   <h3 className="text-sm font-semibold">{award.name}</h3>
                   <p className="mt-1 text-xs text-muted">
-                    {award.issuer} · {award.year}
+                    {award.issuer}
+                    {award.year ? ` · ${award.year}` : ""}
                   </p>
                   {award.note ? <p className="mt-2 text-xs text-faint">{award.note}</p> : null}
                 </div>

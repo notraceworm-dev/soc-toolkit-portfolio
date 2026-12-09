@@ -73,13 +73,15 @@ export interface ExperienceEntry {
 export interface Certification {
   name: string;
   issuer: string;
-  year: string;
+  /** Four-digit year, when known. */
+  year?: string;
   note?: string;
 }
 
 export interface Award {
   name: string;
   issuer: string;
-  year: string;
+  /** Four-digit year, when known. */
+  year?: string;
   note?: string;
 }
