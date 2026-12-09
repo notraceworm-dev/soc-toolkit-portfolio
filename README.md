@@ -10,11 +10,11 @@ More screenshots of every beat at 1440×900 and 390×844 are in [`docs/redesign/
 
 ## Features
 
-- **Six beats, one field** — noise → triage → incident → detection → toolkit → hand-off. The same 6,000 points are re-formed by a single GSAP/ScrollTrigger timeline (`scrub: 0.8`); scrolling backward replays the film backwards.
+- **Six beats, one field** — noise → triage → incident → detection → toolkit → hand-off. The same 6,000 points are re-formed by one scroll conductor: GSAP/ScrollTrigger keeps native scrolling, while the real section offsets drive a continuous beat position `f` 0..5, so every scroll pixel moves the field and each formation lands exactly when its section is centred. A per-point stagger and a slow `uTime` drift keep it alive when scrolling stops; scrolling backward replays the film backwards.
 - **Three.js, procedurally** — one `THREE.Points` object, two line buffers, hand-written GLSL, no models, textures or 3D assets. DPR capped at 2, the render loop pauses when the tab is hidden or the canvas is off-screen, and everything is disposed on unmount.
 - **Content from data** — `src/content/profile.ts`, `experience.ts`, `skills.ts`, `apps-*.ts`, `featured.ts` and `film.ts` are the only sources of personal facts. No incident narrative, no invented metrics, no phone number.
 - **DOM-first and accessible** — every heading, tool, query and stat is selectable text; the canvas is `aria-hidden`; a skip link, visible focus rings and a ≤12-Tab path to the email link are tested.
-- **Reduced motion and no WebGL** — static SVG posters per beat, no Lenis, no GSAP, no WebGL, and no transition longer than 200 ms. The same posters appear if WebGL fails or the viewport is below 768 px.
+- **Reduced motion and no WebGL** — static SVG posters per beat, no Lenis, no GSAP, no WebGL, and no transition longer than 200 ms. The same posters appear if WebGL fails or the viewport is below 1024 px.
 - **Plain pages** — Toolkit (search and filter all 21 apps), Experience, Contact and per-app detail pages keep their content and use the same Signal Room tokens.
 - **SEO** — canonical, Open Graph/Twitter tags, a generated 1200×630 OG image, `Person` JSON-LD, and all essential home content in the first React render.
 - **Privacy** — no analytics, no CDN, no external runtime requests; fonts are self-hosted latin subsets.

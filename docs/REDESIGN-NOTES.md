@@ -25,15 +25,17 @@ The three-mode skill's "shared page contract" is implemented as `src/film/beats.
 ## 3. Beat ledger
 
 Scroll weights are fractions of the film's total scroll length (six sections, each
-roughly one viewport). All copy below is derived from `src/content/profile.ts`,
+roughly one viewport). The runtime no longer uses these fractions: the Conductor measures
+the real section centres and drives a continuous beat position `f` 0..5 (see §11). All copy
+below is derived from `src/content/profile.ts`,
 `experience.ts`, `skills.ts`, `featured.ts`, `apps.ts` and `groups.ts`; nothing is invented.
 
 | # | id | scene (field) | eyebrow | headline | body | evidence (source) | motion | scroll | CTA |
 |---|---|---|---|---|---|---|---|---|---|
-| 01 | `noise` | 4,000 uncorrelated marks drift; a readout ticks the four highlights | `01 / Signal` | **Ajay Kumar Balam** | `I run investigations end to end and turn what I learn into detections, playbooks and tooling the whole SOC can use.` | `profile.title`, `profile.valueProposition`, `profile.availability`, four `profile.highlights` (7+ yrs, 5 clients, 25+ playbooks, 21 tools) | field drifts without structure; hairline scanline sweeps once | 0–0.15 | View the toolkit · Email me |
+| 01 | `noise` | 6,000 uncorrelated marks drift; a readout ticks the four highlights | `01 / Signal` | **Ajay Kumar Balam** | `I run investigations end to end and turn what I learn into detections, playbooks and tooling the whole SOC can use.` | `profile.title`, `profile.valueProposition`, `profile.availability`, four `profile.highlights` (7+ yrs, 5 clients, 25+ playbooks, 21 tools) | field drifts without structure; hairline scanline sweeps once | 0–0.15 | View the toolkit · Email me |
 | 02 | `triage` | marks fall into four labelled clusters; hairline edges appear between them | `02 / Triage` | **Four surfaces, one picture.** | The evidence families I correlate on every case: identity, email, endpoint and cloud. | `skillGroups` (Entra ID, sign-in logs; Proofpoint TAP/TRAP/EFD, SPF/DKIM/DMARC; CrowdStrike Falcon, Defender XDR; Microsoft 365, Azure, AWS); `experience[0].achievements[1]` (correlating SIEM, endpoint, identity, email and cloud evidence) | points resolve into four Gaussian clusters; 1 px edges draw on | 0.15–0.35 | — |
-| 03 | `incident` | clusters collapse onto a horizontal spine; four role nodes light in sequence | `03 / Incident` | **Process, not a story.** | Triage → correlate → contain → root cause → improve, the loop I ran as incident commander for P1/P2 events. | `experience` (four roles 2018→2025); `experience[0].achievements[0]` (incident command, containment, stakeholder updates), `[1]` (correlation), `[2]` (detections/hunts), `[6]` (playbooks, mentoring) | points snap to the axis; spine ticks 2018 → 2025; no narrative, no invented numbers | 0.35–0.55 | — |
-| 04 | `detection` | field goes near-monochrome; matched points flash signal-cyan once, then hold | `04 / Detection` | **The query is the evidence.** | A real KQL fragment against `SigninLogs`, the kind of question I ask a tenant when an identity looks wrong. | `profile.bio` (KQL/SPL investigations, detection tuning); `experience[0].achievements[2]`; `experience[2].achievements[1]`; `profile.highlights` 25+ playbooks, 8+ analysts mentored, 15+ trained (from `experience[0].achievements[6]`) | points snap to the query result set; a single 120 ms flash, then stillness | 0.55–0.72 | — |
+| 03 | `incident` | clusters collapse onto a horizontal spine; four role knots light in role order | `03 / Incident` | **How I run an incident.** | Triage → correlate → contain → root cause → improve, the loop I ran as incident commander for P1/P2 events. | `experience` (four roles 2018→2025); `experience[0].achievements[0]` (incident command, containment, stakeholder updates), `[1]` (correlation), `[2]` (detections/hunts), `[6]` (playbooks, mentoring) | points snap to the axis; four amber knots at 2018, 2020, 2021, 2023; no narrative, no invented numbers | 0.35–0.55 | — |
+| 04 | `detection` | a result grid with a scan line driven by the scroll; matched points light only after it passes | `04 / Detection` | **The query is the evidence.** | A real KQL fragment against `SigninLogs`, the kind of question I ask a tenant when an identity looks wrong. | `profile.bio` (KQL/SPL investigations, detection tuning); `experience[0].achievements[2]`; `experience[2].achievements[1]`; `profile.highlights` 25+ playbooks, 8+ analysts mentored, 15+ trained (from `experience[0].achievements[6]`) | scan sweeps left→right as f moves 2.85→4; matches turn signal-cyan behind it; other points dim | 0.55–0.72 | — |
 | 05 | `toolkit` | 21 satellites ignite on a ring, 24 ms apart; labels lift on hover/focus | `05 / Toolkit` | **21 tools, built to be used.** (statement title from `featured.ts` stays as written) | `TOOLKIT_STATEMENT.body` (verbatim) | all `APPS` (21, ordered 01–21), `FEATURED_SLUGS`, `TOOLKIT_STATEMENT` | ring forms; nodes ignite in order; the DOM list is the source of truth | 0.72–0.92 | Open demo (featured) |
 | 06 | `hand-off` | ring contracts to a single point; field fades to near-black | `06 / Hand-off` | **The signal is clear.** | Three links, three certifications, two awards, and an availability statement. | `certifications`, `awards`, `profile.contacts`, `profile.availability` | ring collapses; field settles almost still | 0.92–1.0 | Email · LinkedIn · GitHub |
 
@@ -110,27 +112,89 @@ animating, pause on `document.hidden` and when the canvas is off-screen, reduced
 WebGL-off, keyboard-only tab order, widths 320/390/768/1024/1440/2560, and screenshots of
 each beat at desktop and mobile in `docs/redesign/`.
 
-## 10. Verification results
+## 10. Verification results (fix round 1, final)
 
-- Lighthouse 12.8.2 desktop: Performance 100, Accessibility 100, Best Practices 100,
-  SEO 100 (FCP 0.5 s, LCP 0.5 s, TBT 0 ms, CLS 0.004).
-- Cold load with an empty cache: 404,893 bytes (396 KiB) over 9 requests, including the
-  lazy film chunk.
-- Field while animating: 67–144 fps, average frame interval 6.94–15.01 ms; frames stop
-  when the tab is hidden and when an `IntersectionObserver` sees the canvas out of view,
-  then resume.
-- `prefers-reduced-motion: reduce`: no `startFilm` request, stage `display:none`, posters
-  visible, longest transition 1 ms.
-- WebGL2 forced unavailable: posters visible, all six beats and 24 app links readable.
-- Keyboard: skip link first (focuses `#main`, hash unchanged), first `mailto:` on Tab 10,
-  visible 2 px cyan focus ring, no trap.
+- Lighthouse 12.8.2 desktop (two runs): Performance 98 / 94, Accessibility 100,
+  Best Practices 100, SEO 100. FCP 0.5 s, LCP 0.5 s, TBT 120/190 ms, CLS 0.004,
+  Speed Index 0.6/0.8 s, 398 KiB over 9 requests.
+- Cold-load transfer: 398 KiB (the lazy `three`/GSAP/Lenis chunk is included).
+- Field while animating: 142 fps, average frame interval 7.03 ms at 1440×900.
+  Scroll sweep (40 positions, 0→bottom): smallest weight L1 change 0.0259, smallest
+  canvas pixel difference 0.0185 (0–255 scale), zero unchanged pairs. Ambient motion at
+  rest: mean pixel delta 0.312 over 1.2 s. Frames stop on `document.hidden` and when the
+  canvas is off-screen.
+- Section centres vs beat position: noise 0.000, triage 1.000, incident 2.000,
+  detection 3.000, toolkit 4.000, hand-off 5.000 (all within 0.05).
+- `prefers-reduced-motion: reduce`: six posters in the DOM, stage `display:none`,
+  no `startFilm` request, longest transition 1 ms.
+- WebGL2 forced unavailable: poster mode, `h1` readable, 24 app links and 44 links total.
+- Keyboard: skip link first (hash unchanged), first `mailto:` on Tab 10, 2 px signal focus
+  ring on every stop, no trap.
 - Widths: no horizontal scroll at 320, 390, 768, 1024, 1440 or 2560 px.
-- `npm run assemble -- --no-install`: 21 apps included, 0 failed.
-- Tests: 116 passing; `src/lib/` coverage 100 % statements/lines, 94.89 % branches.
-- Screenshots: `docs/redesign/01-noise` … `06-hand-off` at 1440×900 and 390×844.
+- `npm run assemble -- --no-install --skip-portfolio-build`: 21 apps, 0 failed;
+  the parallel `27-portfolio-3d-research` folder is excluded as a research folder.
+- Tests: 128 passing in 12 files; `src/lib/` coverage 100 % statements/lines,
+  90.96 % branches (filmMath 77 % branches, offset by 100 % in the other lib files).
+- Screenshots: `docs/redesign/01-noise` … `06-hand-off` at 1440×900 (live field) and
+  390×844 (posters, section top so the caption is in frame).
 
-Deviations and open items are listed in `REPORT.md` (notably: mobile uses posters instead
-of a half-density field; Framer skipped; `review.ps1` could not be executed in this
-unattended session but its steps were run manually; the pre-existing `origin` remote was
-left untouched and nothing was pushed).
+## 11. Fix round 1 — what changed and why
+
+The owner watched the first film and said the background did not make sense and that it
+stopped moving during scroll. Both were reproduced in code and in the browser.
+
+**Continuity.** The old runtime used ScrollTrigger progress against hard-coded anchors
+`[0, .15, .35, .55, .72, .92]`, and each formation was held at weight 1 for most of its
+beat. That made ~70 % of the scroll a no-op and put the collapse to a point while the
+toolkit list was still on screen. The new path is:
+
+- `src/film/conductor.ts` measures every `.beat` section's document offset and height on
+  load, on resize, on `ScrollTrigger.refresh` and when fonts finish loading.
+- `src/lib/filmMath.ts` turns those offsets into scroll centres and a continuous beat
+  position `f`: `f = i` when section i's centre is at the viewport centre, linearly
+  interpolated in between. `sectionScrollCentres`, `beatPosition`, `formationMixAt`,
+  `beatProgress` and the helpers are pure and unit-tested.
+- `formationMixAt` uses the **whole** interval between neighbours with a smoothstep, so
+  `f = 2.25` is 25 % of the way from spine to query, not a 6 % window.
+- Each point has a seeded `aDelay` in 0..0.35; the vertex shader computes its own
+  `localT = clamp((t - aDelay) / 0.65, 0, 1)`, so points flow instead of snapping in
+  lockstep.
+- `uTime` adds a seeded 0.04-world-unit drift at 0.32/0.27 rad/s, so the field keeps
+  breathing when scroll stops. The field is off under reduced motion, and the loop pauses
+  when the tab is hidden or the canvas is out of view.
+
+**Meaning.** The field was technically moving but visually unexplained. Each section now
+carries a real DOM caption beginning `Background ·` (exact strings in `beats.ts`), and the
+formations match the DOM beside them:
+
+- 02: four Gaussian families in a 2×2 layout on the right, each using the same accent as
+  its card (info blue, signal teal, amber, muted slate). Points take the family colour;
+  the cluster edges were dimmed to muted so they no longer washed the hue to green.
+- 03: a horizontal spine with four larger amber knots at the 2018/2020/2021/2023 role
+  positions; the knots are applied after the cool line tint so they stay amber.
+- 04: a result grid with a scroll-driven scan line. Points light only once the line has
+  passed them; unmatched points dim to 35 %.
+- 05: 21 evenly bright nodes. The left Constellation canvas was also changed so all 21
+  nodes are equally bright and countable; the field ring is the background echo.
+- 06: the ring contracts to one clear point at the hand-off centre.
+- The ring was moved wholly into the right-hand zone, and the tool-list panel keeps its
+  60 % background so field brightness never sits directly under body copy. At 1440 and
+  1024 the left text zone samples zero field pixels at every beat.
+
+**Copy.** Beat 03's headline is now "How I run an incident." (the old "Process, not a
+story." addressed the brief, not a visitor). No other builder-facing copy was found.
+
+**Posters.** Posters now use the same family colours, amber knots, scan line and lit
+matches as the live field. On a narrow viewport they switch to the right-hand half of the
+composition (and a 58 % top band) so the shapes are visible instead of being cropped
+away; on wide screens the full 1440×900 composition is used. Posters are only mounted in
+poster mode, which keeps the live DOM and Lighthouse DOM size down.
+
+**Shader bug found during the fix.** The vertex shaders declared `varying vec3 vColor`
+without a precision qualifier while the fragment shader used `mediump`, which made
+`THREE.WebGLProgram` fail to validate (`Precisions of uniform 'uColorSignal' differ…`).
+Before the fix every beat rendered the same blank canvas; the field was effectively
+invisible. Adding `precision mediump float;` to both vertex shaders fixed the compile and
+is why each beat now has a distinct image.
+
 
